@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Public+Sans:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#dadad8",
+              "on-secondary-fixed-variant": "#574329",
+              "on-error": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#faf9f7",
+              "inverse-surface": "#2f3130",
+              "surface-container": "#efeeec",
+              "inverse-primary": "#c9c6c4",
+              "secondary": "#715b3e",
+              "inverse-on-surface": "#f1f1ef",
+              "outline-variant": "#d1c4b9",
+              "on-primary-container": "#050505",
+              "on-tertiary-container": "#fffbff",
+              "error": "#ba1a1a",
+              "surface-container-high": "#e9e8e6",
+              "on-surface": "#1a1c1b",
+              "surface": "#faf9f7",
+              "primary-container": "#787775",
+              "on-primary-fixed": "#1c1c1a",
+              "on-background": "#1a1c1b",
+              "surface-container-highest": "#e3e2e0",
+              "on-tertiary-fixed-variant": "#574422",
+              "primary-fixed-dim": "#c9c6c4",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#271900",
+              "on-secondary-fixed": "#281903",
+              "tertiary": "#6d5935",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-container": "#755f42",
+              "on-secondary": "#ffffff",
+              "error-container": "#ffdad6",
+              "tertiary-container": "#88714b",
+              "tertiary-fixed": "#fcdfb1",
+              "primary-fixed": "#e5e2e0",
+              "primary": "#5f5e5d",
+              "outline": "#7f756b",
+              "tertiary-fixed-dim": "#dec397",
+              "secondary-fixed-dim": "#dfc29f",
+              "secondary-fixed": "#fcdeba",
+              "on-error-container": "#93000a",
+              "surface-variant": "#e3e2e0",
+              "surface-tint": "#5f5e5d",
+              "on-surface-variant": "#4d453c",
+              "surface-container-low": "#f4f3f1",
+              "secondary-container": "#f9dbb7",
+              "on-primary-fixed-variant": "#474745",
+              "background": "#faf9f7"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        font-size: 20px;
+      }
+      .tonal-shift-bottom {
+        box-shadow: 0 4px 30px -10px rgba(0,0,0,0.05);
+      }
+      .glass-effect {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl flex justify-between items-center px-8 py-6 w-full max-w-none">
+<div class="text-xl font-bold tracking-tighter text-stone-900 dark:text-stone-50">
+            Plaza Centre-Ville
+        </div>
+<div class="hidden md:flex items-center space-x-12">
+<a class="text-stone-500 dark:text-stone-400 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] hover:text-stone-900 dark:hover:text-stone-50 transition-colors duration-300" href="#">Our Spaces</a>
+<a class="text-stone-900 dark:text-stone-50 border-b border-stone-900 dark:border-stone-50 pb-1 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] transition-colors duration-300" href="#">Experience</a>
+<a class="text-stone-500 dark:text-stone-400 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] hover:text-stone-900 dark:hover:text-stone-50 transition-colors duration-300" href="#">Inquire</a>
+</div>
+<button class="bg-on-primary-fixed text-surface px-11 py-4 font-label text-[10px] uppercase tracking-widest scale-100 active:scale-95 transition-transform">
+            Book a Tour
+        </button>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative h-[870px] w-full overflow-hidden flex items-center">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="Grand theater-style conference hall with premium seating" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsxBPZ1T2KU3FW-4BA0qOyhPXg6K6mwYhWHhgP_sw4KX5rA7kArWHxTGDEbzPAjH9B0kXKIQac5HsbPJu9P48aDX8qaTuPZoAvCWkaHPo2ANUch_u0qncvXxXMf5mEXI_9Ay1y2KUzDU1p_V2dX-Jd7dRd9yialtW3eMn45pxDiG8Evyfz1HhVenHfbrg50QpJZVYU1KGx8_MztK53sym0yoEMbicgg8uUMTZIriCgUFW-ig_VS74W8YNXBwwoXu93sOAy5ueaBhW5"/>
+<div class="absolute inset-0 bg-on-surface/20"></div>
+</div>
+<div class="relative z-10 container mx-auto px-8">
+<div class="max-w-4xl bg-surface/90 glass-effect p-12 md:p-20 shadow-2xl">
+<span class="font-label text-xs tracking-[0.3em] uppercase text-secondary mb-6 block">Corporate Excellence</span>
+<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl italic tracking-tight leading-[1.1] mb-8">
+                        The Intersection of <br/>Professionalism and *Precision.*
+                    </h1>
+<p class="font-body text-lg text-on-surface-variant max-w-xl leading-relaxed mb-12">
+                        Elevate your corporate summit in a venue where historic architectural grandeur meets the cutting edge of modern communication technology.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-on-primary-fixed text-surface px-11 py-5 font-label text-xs uppercase tracking-[0.2em]">
+                            Host a Conference
+                        </button>
+<button class="border border-outline-variant text-on-surface px-11 py-5 font-label text-xs uppercase tracking-[0.2em] hover:bg-surface-container transition-colors">
+                            Virtual Tour
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Specs: Atmo-Block Pattern -->
+<section class="py-32 px-8 bg-surface">
+<div class="container mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+<div class="max-w-2xl">
+<h2 class="font-headline text-4xl md:text-5xl mb-6">Unrivaled Infrastructure</h2>
+<p class="font-body text-on-surface-variant text-lg">Our tech inventory is curated for the most demanding global conferences, providing a seamless digital backbone for every presentation.</p>
+</div>
+<div class="font-label text-xs tracking-widest text-secondary border-b border-secondary pb-2">
+                        FULL TECH SPECIFICATION PDF (2.4MB)
+                    </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-px bg-outline-variant/20">
+<!-- Spec 1 -->
+<div class="bg-surface-container-low p-12 group hover:bg-surface transition-colors duration-500">
+<div class="mb-10 text-secondary">
+<span class="material-symbols-outlined !text-4xl">router</span>
+</div>
+<h3 class="font-headline text-3xl italic mb-4">100Gbps Fiber</h3>
+<p class="font-body text-on-surface-variant leading-relaxed">Dedicated symmetric bandwidth ensures lag-free global streaming and high-density connectivity for up to 1,000 devices simultaneously.</p>
+</div>
+<!-- Spec 2 -->
+<div class="bg-surface-container-low p-12 group hover:bg-surface transition-colors duration-500">
+<div class="mb-10 text-secondary">
+<span class="material-symbols-outlined !text-4xl">height</span>
+</div>
+<h3 class="font-headline text-3xl italic mb-4">18ft Ceilings</h3>
+<p class="font-body text-on-surface-variant leading-relaxed">Vast vertical space allows for complex rigging, expansive set designs, and a psychological sense of freedom and breathability.</p>
+</div>
+<!-- Spec 3 -->
+<div class="bg-surface-container-low p-12 group hover:bg-surface transition-colors duration-500">
+<div class="mb-10 text-secondary">
+<span class="material-symbols-outlined !text-4xl">stack</span>
+</div>
+<h3 class="font-headline text-3xl italic mb-4">7 Integrated LEDs</h3>
+<p class="font-body text-on-surface-variant leading-relaxed">Built-in 4K resolution screens strategically positioned to ensure 100% visibility from every vantage point in the hall.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Capacity Section: Asymmetric Editorial Layout -->
+<section class="bg-surface-container py-32 overflow-hidden">
+<div class="container mx-auto px-8">
+<div class="flex flex-col lg:flex-row gap-20 items-center">
+<div class="w-full lg:w-3/5 relative">
+<div class="aspect-[4/5] md:aspect-[16/9] bg-stone-200">
+<img class="w-full h-full object-cover" data-alt="Modern high-capacity seminar arrangement in a large hall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANhU2-9kAZRdkkbi6xvZ_LQAMhV6gqca1jaLbfi2x3VIsQWwCMn7s-oQCtuJ0-DwSiQmylhP0BmZo6-GIcT3sXQibSo_jysyZP016579Zn1REEwAH1rYj0XuNTw2vr3e0oDKDYB9p9f7GyhiVeKed0iI0skTfyow-h5HBmMiXXeCcHg8v0YvrIppK6x0ocO43WZ5_7t1G7N4PbtJUeaNTP8_QeUpkWeEPJmuO7lV0EospGueA2aGTJFYdYGykTbOI1G5W8EkzUQ9mT"/>
+</div>
+<!-- Atmo-Block Overhang -->
+<div class="absolute -bottom-10 -right-4 md:-right-10 bg-on-primary-fixed text-surface p-10 md:p-16 max-w-sm">
+<div class="font-headline text-6xl md:text-8xl mb-2">900</div>
+<div class="font-label text-xs uppercase tracking-[0.3em] opacity-70">Maximum Seated Capacity</div>
+</div>
+</div>
+<div class="w-full lg:w-2/5 mt-20 lg:mt-0">
+<span class="font-label text-xs tracking-widest uppercase text-secondary mb-6 block">Space Optimization</span>
+<h2 class="font-headline text-4xl md:text-5xl mb-8 leading-tight">Scale Without <br/>*Compromise.*</h2>
+<p class="font-body text-lg text-on-surface-variant leading-relaxed mb-8">
+                            By removing the central dance floor used in social galas, the Plaza transforms into a high-density professional amphitheater. 
+                        </p>
+<div class="space-y-6">
+<div class="flex justify-between border-b border-outline-variant/30 pb-4">
+<span class="font-label text-[10px] uppercase tracking-widest">Theater Setup</span>
+<span class="font-body font-bold">900 Guests</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/30 pb-4">
+<span class="font-label text-[10px] uppercase tracking-widest">Classroom Setup</span>
+<span class="font-body font-bold">450 Guests</span>
+</div>
+<div class="flex justify-between border-b border-outline-variant/30 pb-4">
+<span class="font-label text-[10px] uppercase tracking-widest">Banquet Seminar</span>
+<span class="font-body font-bold">600 Guests</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Map / Location -->
+<section class="py-32 bg-surface">
+<div class="container mx-auto px-8 text-center">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline text-4xl mb-6 italic">In the Heart of the Business District</h2>
+<p class="font-body text-on-surface-variant mb-12">Connected to the underground city and minutes from major financial hubs, Plaza Centre-Ville is the strategic choice for accessibility.</p>
+</div>
+<div class="h-[400px] w-full bg-surface-container-highest flex items-center justify-center grayscale contrast-125">
+<img class="w-full h-full object-cover opacity-50" data-alt="Abstract map representation of downtown Montreal" data-location="Montreal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDANkFWt5p4CKFH35bXkxtL9sbnBnYlQeHASEWlsb1kqEcnUlMWRexs52ICX5qc8x-aUT3l9BRLjFdAo9TQTselwIQ45510CxrRMc11pRCCdPiK4o5lccL2Q5GDXhrXjNC1sJFavjdk9w67vWmhP6Bg0LjaZHLJZw5lPsmOmqSt6zdjtmVQW-kx8fW0USaXR-VL1NxsO3R6mjMxtNcC-EwC25N5Htk3XiD4M0xxPu48m3VeUnyYNHVbZw0YXZThgmMNMTnzFVNCoDdx"/>
+<div class="absolute bg-surface p-6 shadow-xl">
+<span class="material-symbols-outlined text-secondary block mb-2">location_on</span>
+<span class="font-label text-[10px] tracking-widest uppercase">Plaza Centre-Ville</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-40 bg-on-primary-fixed text-surface relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="grid grid-cols-12 h-full w-full">
+<div class="border-r border-surface h-full"></div>
+<div class="border-r border-surface h-full"></div>
+<div class="border-r border-surface h-full"></div>
+<div class="border-r border-surface h-full"></div>
+<div class="border-r border-surface h-full"></div>
+<div class="border-r border-surface h-full"></div>
+</div>
+</div>
+<div class="container mx-auto px-8 relative z-10 text-center">
+<h2 class="font-headline text-5xl md:text-7xl mb-12 italic">Your next milestone *starts* here.</h2>
+<div class="flex flex-col md:flex-row items-center justify-center gap-8">
+<button class="bg-surface text-on-primary-fixed px-16 py-6 font-label text-xs uppercase tracking-[0.3em] hover:bg-secondary-container transition-colors duration-300">
+                        Host a Conference
+                    </button>
+<a class="font-label text-xs uppercase tracking-[0.2em] border-b border-surface/30 hover:border-surface pb-1 transition-all" href="#">
+                        Download Corporate Brochure
+                    </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-950 grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-20 w-full">
+<div>
+<div class="text-lg font-black text-stone-900 dark:text-stone-50 mb-8 uppercase tracking-widest">
+                Plaza Centre-Ville
+            </div>
+<p class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 leading-relaxed max-w-xs">
+                © 2024 Plaza Centre-Ville. <br/>A PMG Group Signature Venue.
+            </p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="flex flex-col space-y-4">
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">The Collection</a>
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase font-bold text-stone-900 dark:text-white hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Corporate Events</a>
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Weddings</a>
+</div>
+<div class="flex flex-col space-y-4">
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Press</a>
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Sustainability</a>
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Contact</a>
+</div>
+</div>
+<div class="md:text-right flex flex-col justify-between">
+<div class="flex md:justify-end space-x-6 mb-8">
+<span class="material-symbols-outlined text-stone-400">share</span>
+<span class="material-symbols-outlined text-stone-400">mail</span>
+<span class="material-symbols-outlined text-stone-400">call</span>
+</div>
+<div class="text-[10px] uppercase tracking-[0.4em] text-stone-400">
+                777 Boulevard Robert-Bourassa, Montréal, QC
+            </div>
+</div>
+</footer>
+</body></html>

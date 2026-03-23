@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plaza Centre-Ville — Montréal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #FFFFFF;
+  --off:   #F5F3EF;
+  --text:  #111111;
+  --body:  #555555;
+  --mid:   #999999;
+  --line:  #E8E5E0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  background: var(--white);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 0;
+}
+
+/* ── Shared typography ── */
+.label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+.h-xl {
+  font-size: clamp(40px, 5vw, 72px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.0;
+  color: var(--text);
+}
+.h-lg {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: var(--text);
+}
+.h-md {
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
+}
+.body-text {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--body);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 100px;
+  border: 1.5px solid var(--text);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--text); color: #fff; }
+.btn-dark {
+  background: var(--text);
+  color: #fff;
+}
+.btn-dark:hover { background: #333; }
+.btn-white {
+  border-color: rgba(255,255,255,0.7);
+  color: #fff;
+}
+.btn-white:hover { background: #fff; color: var(--text); }
+
+/* ── Nav ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 56px;
+  padding: 0 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  z-index: 200;
+}
+.nav-logo {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+.nav-links {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--mid); }
+.nav-cta {
+  display: inline-block;
+  padding: 8px 22px;
+  border-radius: 100px;
+  border: 1.5px solid var(--text);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-cta:hover { background: var(--text); color: #fff; }
+
+/* ── Hero ── */
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  margin-top: 56px;
+  overflow: hidden;
+}
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+}
+.hero-content {
+  position: absolute;
+  bottom: 0; left: 0;
+  padding: 64px 56px;
+  max-width: 680px;
+}
+.hero-content h1 {
+  font-size: clamp(40px, 5.5vw, 78px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.0;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.hero-content p {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.80);
+  line-height: 1.65;
+  max-width: 480px;
+}
+
+
+/* ── Section 1: Venue Feature (NOA Hotel style) ──
+   Left: full-bleed photo, venue name overlaid at TOP-left
+   Right: tab strip | active panel [photo + text/btn]          */
+.venue-feature {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  height: 100vh;
+  border-top: 1px solid var(--line);
+}
+.venue-feature > * { min-height: 0; }
+
+.vf-left {
+  position: relative;
+  overflow: hidden;
+}
+/* Gradient at TOP for readability of the name */
+.vf-top-fade {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 220px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.55), transparent);
+  pointer-events: none;
+}
+.vf-name {
+  position: absolute;
+  top: 40px; left: 40px;
+  z-index: 10;
+}
+.vf-name h2 {
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.05;
+}
+.vf-name p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 6px;
+}
+.vf-left > img { transition: none; }
+
+.vf-right {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-left: 1px solid var(--line);
+}
+.vf-right > * { min-height: 0; }
+
+/* Tab strip */
+.vf-tabs {
+  padding: 0 40px;
+  display: flex;
+  gap: 36px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.vf-tab {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mid);
+  cursor: pointer;
+  padding: 20px 0;
+  border-bottom: 1.5px solid transparent;
+  margin-bottom: -1px;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.vf-tab:hover { color: var(--text); }
+.vf-tab.active { color: var(--text); border-bottom-color: var(--text); }
+
+/* Panels */
+.vf-panels {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.vf-panel { display: none; grid-template-rows: 1fr auto; min-height: 0; overflow: hidden; }
+.vf-panel.active { display: grid; }
+.vf-panel > * { min-height: 0; }
+.vf-panel-img { overflow: hidden; }
+.vf-panel-img img { transition: transform 1.4s ease; }
+.vf-panel-img:hover img { transform: scale(1.04); }
+.vf-panel-foot {
+  padding: 28px 40px;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.vf-panel-foot p {
+  font-size: 14px;
+  color: var(--body);
+  line-height: 1.6;
+  max-width: 360px;
+}
+
+/* ── Section 2: Featured / Corporate (Stiegn'haus style) ──
+   Left: full-bleed photo, gradient bottom, text + button overlay
+   Right: two stacked rows, each = [photo 42% | text 58%]          */
+.featured {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  height: 100vh;
+  border-top: 1px solid var(--line);
+}
+.featured > * { min-height: 0; }
+
+.feat-left {
+  position: relative;
+  overflow: hidden;
+}
+.feat-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.80) 0%, rgba(0,0,0,0.0) 55%);
+  pointer-events: none;
+}
+.feat-text {
+  position: absolute;
+  bottom: 0; left: 0;
+  padding: 52px;
+  max-width: 520px;
+}
+.feat-text .label { color: rgba(255,255,255,0.55); display: block; margin-bottom: 22px; }
+.feat-text .body-text { color: rgba(255,255,255,0.72); margin-bottom: 32px; max-width: 400px; }
+
+/* DH Stiegn'haus style: venue name huge + location secondary */
+.feat-main-title {
+  font-size: clamp(44px, 5.5vw, 78px);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  line-height: 1.0;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.feat-location {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 28px;
+}
+
+.feat-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  border-left: 1px solid var(--line);
+}
+.feat-right > * { min-height: 0; }
+.feat-row {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  min-height: 0;
+}
+.feat-row > * { min-height: 0; }
+.feat-row + .feat-row { border-top: 1px solid var(--line); }
+.feat-row-img { overflow: hidden; }
+.feat-row-img img { transition: transform 1.4s ease; }
+.feat-row:hover .feat-row-img img { transform: scale(1.04); }
+.feat-row-text {
+  padding: 36px 40px;
+  background: var(--off);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--line);
+  overflow: hidden;
+}
+.feat-row-text .label { display: block; margin-bottom: 16px; }
+.feat-row-title {
+  font-size: clamp(24px, 2.8vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+/* ── Section 3: Journal / Social (43% | 57%) ──
+   Left: section heading + tabs + two article cards
+   Right: tall full-bleed photo + button overlaid              */
+.journal {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  height: 100vh;
+  border-top: 1px solid var(--line);
+}
+.journal > * { min-height: 0; }
+
+.journal-left {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+}
+.journal-left > * { min-height: 0; }
+
+.journal-header {
+  padding: 40px 48px 36px;
+  background: var(--off);
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.journal-header h2 {
+  font-size: clamp(40px, 4.6vw, 66px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.journal-tabs {
+  display: flex;
+  gap: 28px;
+}
+.journal-tab {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--mid);
+  cursor: pointer;
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  border-top: none; border-left: none; border-right: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: color 0.2s, border-color 0.2s;
+}
+.journal-tab:hover { color: var(--text); }
+.journal-tab.active { color: var(--text); border-bottom-color: var(--text); }
+
+.journal-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 0;
+}
+.journal-cards > * { min-height: 0; }
+.journal-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  min-height: 0;
+}
+.journal-card + .journal-card { border-left: 1px solid var(--line); }
+.journal-card-img { overflow: hidden; min-height: 0; }
+.journal-card-img img { transition: transform 1.4s ease; }
+.journal-card:hover .journal-card-img img { transform: scale(1.04); }
+.journal-card-body {
+  background: var(--white);
+  padding: 20px 24px 24px;
+  border-top: 1px solid var(--line);
+}
+.journal-card-body .label { display: block; margin-bottom: 8px; }
+.journal-card-title {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.journal-card-desc {
+  font-size: 13px;
+  color: var(--body);
+  line-height: 1.6;
+}
+
+.journal-right {
+  position: relative;
+  overflow: hidden;
+}
+.journal-right > img { transition: none; }
+.journal-right-cta {
+  position: absolute;
+  bottom: 40px; right: 40px;
+  background: rgba(255,255,255,0.92);
+  border: none;
+}
+.journal-right-cta:hover { background: #fff; color: var(--text); }
+
+/* ── Section 4: Originals (55% | 45%) ──
+   Left: large photo with centered quote overlay + two buttons
+   Right: list of venue configurations                         */
+.originals {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  height: 100vh;
+  border-top: 1px solid var(--line);
+}
+.originals > * { min-height: 0; }
+
+.orig-left {
+  position: relative;
+  overflow: hidden;
+}
+.orig-fade {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.42);
+}
+.orig-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 56px;
+}
+.orig-quote {
+  font-size: clamp(26px, 3vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  max-width: 540px;
+}
+.orig-name {
+  font-size: 14px;
+  color: rgba(255,255,255,0.60);
+  margin-bottom: 32px;
+  letter-spacing: 0.05em;
+}
+.orig-btns { display: flex; gap: 12px; }
+
+.orig-right {
+  background: var(--off);
+  padding: 48px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--line);
+  overflow-y: auto;
+}
+.orig-item {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.orig-item:first-child { border-top: 1px solid var(--line); }
+.orig-item .label { display: block; margin-bottom: 10px; }
+.orig-item-name {
+  font-size: clamp(26px, 3.2vw, 46px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  line-height: 1.1;
+  transition: color 0.2s;
+}
+.orig-item:hover .orig-item-name { color: var(--mid); }
+
+/* ── Dining card grid (Popular Destinations style) ── */
+.dining-grid {
+  background: var(--white);
+  padding: 100px 48px;
+  border-top: 1px solid var(--line);
+}
+.dining-grid-hd {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 52px;
+}
+.dining-grid-hd .label { display: block; margin-bottom: 12px; }
+.dining-grid-hd h2 {
+  font-size: clamp(32px, 3.2vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.d-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+.d-card { }
+.d-card-img {
+  height: 38vh;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+.d-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 1.4s ease;
+}
+.d-card:hover .d-card-img img { transform: scale(1.04); }
+.d-card .label { display: block; margin-bottom: 8px; }
+.d-card-title {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.d-card-desc { font-size: 13px; color: var(--body); line-height: 1.6; }
+
+/* ── Location (map section equivalent) ── */
+.location {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  height: 76vh;
+  border-top: 1px solid var(--line);
+}
+.location > * { min-height: 0; }
+.loc-img { overflow: hidden; }
+.loc-text {
+  background: var(--off);
+  padding: 60px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--line);
+  overflow-y: auto;
+}
+.loc-text .label { display: block; margin-bottom: 16px; }
+.loc-text .h-md  { margin-bottom: 16px; }
+.loc-text .body-text { margin-bottom: 44px; }
+.loc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 16px;
+}
+
+/* ── Pre-footer: 3 columns (DH community section) ── */
+.pre-footer {
+  background: var(--off);
+  padding: 100px 48px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 56px;
+}
+.pf-col .h-md { margin-bottom: 16px; }
+.pf-col .body-text { margin-bottom: 28px; font-size: 14px; }
+.pf-col ul {
+  list-style: none;
+  margin-bottom: 28px;
+}
+.pf-col ul li {
+  font-size: 14px;
+  color: var(--body);
+  line-height: 1.7;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pf-col ul li:first-child { border-top: 1px solid var(--line); }
+
+/* ── Footer ── */
+footer {
+  background: var(--text);
+  color: #fff;
+  padding: 80px 48px 48px;
+  border-top: 1px solid var(--line);
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 64px;
+}
+.footer-logo {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.footer-tagline {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+}
+.footer-links {
+  display: flex;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+.footer-links a {
+  font-size: 13px;
+  color: rgba(255,255,255,0.55);
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: #fff; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-copy {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+}
+.btn-footer {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(255,255,255,0.35);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: #fff;
+  background: transparent;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.btn-footer:hover { background: #fff; color: #111; border-color: #fff; }
+
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     NAV
+══════════════════════════════════ -->
+<nav>
+  <div class="nav-logo">Plaza Centre-Ville</div>
+  <div class="nav-links">
+    <a href="#">Corporate</a>
+    <a href="#">Social</a>
+    <a href="#">Weddings</a>
+    <a href="#">Dining</a>
+  </div>
+  <a href="#inquire" class="nav-cta">Inquire</a>
+</nav>
+
+<!-- ══════════════════════════════════
+     HERO
+     DSC05374 = tall white floral + gold chiavari chairs, soft pink backdrop
+══════════════════════════════════ -->
+<section class="hero">
+  <img src="images/DSC05374_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Plaza Centre-Ville">
+  <div class="hero-shade"></div>
+  <div class="hero-content">
+    <h1>Plaza Centre-Ville.</h1>
+    <p>A 10,000 sq ft event venue in the heart of downtown Montréal. 750 guests. 18ft ceilings. No asterisks.</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     SECTION 1: Venue Feature (NOA Hotel style)
+     Left:  IMG_0006 = ballroom, round tables, candelabra, blue uplighting → name at top-left
+     Right: tabs → Corporate / Social / Weddings → each has photo + description + CTA
+══════════════════════════════════ -->
+<section class="venue-feature">
+  <!-- Left: full-bleed ballroom photo, name at top-left -->
+  <div class="vf-left">
+    <img src="images/IMG_0006_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Plaza Centre-Ville Ballroom">
+    <div class="vf-top-fade"></div>
+    <div class="vf-name">
+      <h2>Plaza Centre-Ville</h2>
+      <p>Montréal, QC</p>
+    </div>
+  </div>
+  <!-- Right: tab strip + panels -->
+  <div class="vf-right">
+    <div class="vf-tabs">
+      <button class="vf-tab" data-tab="corporate">Corporate Events</button>
+      <button class="vf-tab active" data-tab="social">Social Events</button>
+      <button class="vf-tab" data-tab="weddings">Weddings</button>
+    </div>
+    <div class="vf-panels">
+      <!-- Corporate panel -->
+      <div class="vf-panel" data-panel="corporate">
+        <div class="vf-panel-img">
+          <img src="images/239982949_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Corporate event — aerial view">
+        </div>
+        <div class="vf-panel-foot">
+          <p>One hall that divides into two or three independent rooms — each with its own AV system. Up to 900 guests.</p>
+          <a href="#inquire" class="btn">Plan Your Event</a>
+        </div>
+      </div>
+      <!-- Social panel (default active) -->
+      <div class="vf-panel active" data-panel="social">
+        <div class="vf-panel-img">
+          <img src="images/DSC05374_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Social event — chiavari chairs and floral">
+        </div>
+        <div class="vf-panel-foot">
+          <p>Chiavari chairs in white or black. Uplighting in any colour. A stage for a live band. Everything bends to your vision.</p>
+          <a href="#inquire" class="btn">Inquire Now</a>
+        </div>
+      </div>
+      <!-- Weddings panel -->
+      <div class="vf-panel" data-panel="weddings">
+        <div class="vf-panel-img">
+          <img src="images/B_S-2193_resize_42bf47b0f9fbd735616adfa1279cce1a.JPG" alt="Wedding at Plaza Centre-Ville">
+        </div>
+        <div class="vf-panel-foot">
+          <p>The day of, we are there. Not just management. We roll up our sleeves and make sure it all comes out perfectly.</p>
+          <a href="#inquire" class="btn">Plan Your Wedding</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 2: Featured / Corporate (Stiegn'haus style)
+     Left:  239982949 = aerial crowd, dramatic — gradient bottom, label + headline + desc + btn
+     Right: two stacked [photo | text] rows
+══════════════════════════════════ -->
+<section class="featured">
+  <!-- Left: dramatic photo, text overlay at bottom -->
+  <div class="feat-left">
+    <img src="images/239982949_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Corporate event at Plaza Centre-Ville">
+    <div class="feat-fade"></div>
+    <div class="feat-text">
+      <span class="label">Corporate Events</span>
+      <h2 class="feat-main-title">Grand Ballroom</h2>
+      <p class="feat-location">Downtown Montréal</p>
+      <p class="body-text">Divides into three independent rooms. 900 guests. Integrated AV, uplighting, and full bar staffing included.</p>
+      <a href="#inquire" class="btn btn-white">Plan Your Event</a>
+    </div>
+  </div>
+  <!-- Right: two rows of [photo | text] -->
+  <div class="feat-right">
+    <!-- Row 1: champagne glasses + bar/beverage feature -->
+    <div class="feat-row">
+      <div class="feat-row-img">
+        <img src="images/DSC05366_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Bar service">
+      </div>
+      <div class="feat-row-text">
+        <span class="label">Bar &amp; Beverage</span>
+        <div class="feat-row-title">Everything included.<br>No surprises.</div>
+      </div>
+    </div>
+    <!-- Row 2: catering display + capacity feature -->
+    <div class="feat-row">
+      <div class="feat-row-img">
+        <img src="images/293627666_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Catering at corporate event">
+      </div>
+      <div class="feat-row-text">
+        <span class="label">Capacity</span>
+        <div class="feat-row-title">Up to 900 guests.<br>Three configurations.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 3: Journal / Social (43% | 57%)
+     Left:  heading + tabs + two article cards
+     Right: DSC05374 = chiavari chairs + tall white floral — full-bleed tall photo + button
+══════════════════════════════════ -->
+<section class="journal">
+  <div class="journal-left">
+    <!-- Header: section title + tabs -->
+    <div class="journal-header">
+      <h2>Social Events</h2>
+      <div class="journal-tabs">
+        <button class="journal-tab active">Setups</button>
+        <button class="journal-tab">Dining</button>
+        <button class="journal-tab">Details</button>
+      </div>
+    </div>
+    <!-- Two article cards side by side -->
+    <div class="journal-cards">
+      <!-- Card 1: gold plate table setting = elegant seated setup -->
+      <div class="journal-card">
+        <div class="journal-card-img">
+          <img src="images/2_1_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Elegant table setting">
+        </div>
+        <div class="journal-card-body">
+          <span class="label">Setup</span>
+          <div class="journal-card-title">Seated with dance floor</div>
+          <p class="journal-card-desc">Gold charger plates. Chiavari chairs. Up to 600 guests.</p>
+        </div>
+      </div>
+      <!-- Card 2: champagne flutes = cocktail standing setup -->
+      <div class="journal-card">
+        <div class="journal-card-img">
+          <img src="images/DSC05366_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Cocktail service">
+        </div>
+        <div class="journal-card-body">
+          <span class="label">Setup</span>
+          <div class="journal-card-title">Cocktail standing</div>
+          <p class="journal-card-desc">Full bar staffing. Any colour uplighting. Up to 900 guests.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Right: tall chiavari chairs + floral photo, "Inquire Now" button overlaid -->
+  <div class="journal-right">
+    <img src="images/DSC05374_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Chiavari chairs — social event setup">
+    <a href="#inquire" class="btn journal-right-cta">Inquire Now</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SECTION 4: Originals (55% | 45%)
+     Left:  IMG_0006 = ballroom with blue uplighting + quote overlay
+     Right: configurations list (DH hotel name list style)
+══════════════════════════════════ -->
+<section class="originals">
+  <div class="orig-left">
+    <img src="images/IMG_0006_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="The Grand Ballroom">
+    <div class="orig-fade"></div>
+    <div class="orig-content">
+      <div class="orig-quote">"We are there on event day. Not just management. We roll up our sleeves."</div>
+      <div class="orig-name">Plaza Centre-Ville — Montréal</div>
+      <div class="orig-btns">
+        <a href="#inquire" class="btn btn-white">Inquire</a>
+        <a href="#inquire" class="btn btn-white">See the space</a>
+      </div>
+    </div>
+  </div>
+  <div class="orig-right">
+    <div class="orig-item">
+      <span class="label">Full Venue · 750 Guests</span>
+      <div class="orig-item-name">The Grand Ballroom</div>
+    </div>
+    <div class="orig-item">
+      <span class="label">Intimate Partition · 250 Guests</span>
+      <div class="orig-item-name">Régence Suite</div>
+    </div>
+    <div class="orig-item">
+      <span class="label">Private AV Zone · 150 Guests</span>
+      <div class="orig-item-name">Cartier Suite</div>
+    </div>
+    <div class="orig-item">
+      <span class="label">Underground · Metro Bonaventure</span>
+      <div class="orig-item-name">RESO Access</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     DINING GRID (Popular Destinations style)
+     4 cards: Plated | Food Stations | Family-style | Cocktail
+══════════════════════════════════ -->
+<section class="dining-grid">
+  <div class="dining-grid-hd">
+    <div>
+      <span class="label">Dining Options</span>
+      <h2>Six ways to dine.</h2>
+    </div>
+    <a href="#inquire" class="btn">View all options</a>
+  </div>
+  <div class="d-cards">
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="images/IMG_3711_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Plated Service">
+      </div>
+      <span class="label">Dining</span>
+      <div class="d-card-title">Plated Service</div>
+      <p class="d-card-desc">Three courses. Elegant coordination from kitchen to table.</p>
+    </div>
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="images/DSC05368_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Food Stations">
+      </div>
+      <span class="label">Dining</span>
+      <div class="d-card-title">Interactive Stations</div>
+      <p class="d-card-desc">Personalized dining with curated small bites and live preparation.</p>
+    </div>
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="images/a60ea7d2_resize_42bf47b0f9fbd735616adfa1279cce1a.jpeg" alt="Family-style Service">
+      </div>
+      <span class="label">Dining</span>
+      <div class="d-card-title">Family-style</div>
+      <p class="d-card-desc">Shared dishes. Communal joy. Every guest reaches across the table.</p>
+    </div>
+    <div class="d-card">
+      <div class="d-card-img">
+        <img src="images/293627666_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Cocktail Catering">
+      </div>
+      <span class="label">Dining</span>
+      <div class="d-card-title">Cocktail Catering</div>
+      <p class="d-card-desc">Passed appetizers, curated displays, full bar staffing included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     LOCATION (World map equivalent)
+══════════════════════════════════ -->
+<section class="location">
+  <div class="loc-img">
+    <img src="images/Plaza_Centre-Ville20_resize_42bf47b0f9fbd735616adfa1279cce1a.jpg" alt="Venue interior">
+  </div>
+  <div class="loc-text">
+    <span class="label">Getting Here</span>
+    <h2 class="h-md">Downtown Montréal. No coat required.</h2>
+    <p class="body-text">Direct underground corridor from Metro Bonaventure through the RESO. Your guests arrive indoors — no matter the weather.</p>
+    <div>
+      <div class="loc-row"><span class="label">Address</span><span class="body-text">777 boul. Robert-Bourassa, H3A 0B1</span></div>
+      <div class="loc-row"><span class="label">Metro</span><span class="body-text">Bonaventure — direct RESO access</span></div>
+      <div class="loc-row"><span class="label">Parking</span><span class="body-text">$10 indoor — signed deal</span></div>
+      <div class="loc-row"><span class="label">Hotel affiliation</span><span class="body-text">None — keep your points</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PRE-FOOTER: 3 columns (DH community section)
+══════════════════════════════════ -->
+<section class="pre-footer">
+  <div class="pf-col">
+    <h2 class="h-md">An unrivalled venue for design-forward events.</h2>
+    <p class="body-text">No asterisks. No unmentioned corkage fees. No unexpected security costs. The price on the contract is the price you pay.</p>
+    <a href="#inquire" class="btn">Inquire now</a>
+  </div>
+  <div class="pf-col">
+    <h2 class="h-md">Everything included.</h2>
+    <ul>
+      <li>7 Screens — Plug and Play AV</li>
+      <li>Full-colour DMX Uplighting</li>
+      <li>100 Gbps Fiber Internet</li>
+      <li>Full-service Bar Staffing</li>
+      <li>Dedicated Staff — Day Of</li>
+      <li>Coat Check — Staffed On-site</li>
+      <li>$10 Indoor Parking</li>
+      <li>Full Accessibility</li>
+    </ul>
+  </div>
+  <div class="pf-col">
+    <h2 class="h-md">Get in touch.</h2>
+    <p class="body-text">Tell us about your event. We'll walk you through configurations, capacity, and everything else — with a real quote, no surprises.</p>
+    <a href="#inquire" class="btn">Start the conversation</a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer id="inquire">
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">Plaza Centre-Ville</div>
+      <div class="footer-tagline">Event Venue Since 2018 · Montréal, QC</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Corporate</a>
+      <a href="#">Social</a>
+      <a href="#">Weddings</a>
+      <a href="#">Dining</a>
+      <a href="#">Getting Here</a>
+      <a href="#">Privacy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Plaza Centre-Ville. All rights reserved.</div>
+    <a href="#inquire" class="btn-footer">Let's Talk</a>
+  </div>
+</footer>
+
+<script>
+  // ── Tab switching: Section 1 (Venue Feature) ──
+  document.querySelectorAll('.vf-tab').forEach(tab => {
+    tab.addEventListener('click', function () {
+      const target = this.dataset.tab;
+      document.querySelectorAll('.vf-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.vf-panel').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      document.querySelector('.vf-panel[data-panel="' + target + '"]').classList.add('active');
+    });
+  });
+
+// ── Journal tabs: visual toggle ──
+  document.querySelectorAll('.journal-tab').forEach(tab => {
+    tab.addEventListener('click', function () {
+      document.querySelectorAll('.journal-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>

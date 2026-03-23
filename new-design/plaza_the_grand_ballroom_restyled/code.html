@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Public+Sans:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#dadad8",
+              "on-secondary-fixed-variant": "#574329",
+              "on-error": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "surface-bright": "#faf9f7",
+              "inverse-surface": "#2f3130",
+              "surface-container": "#efeeec",
+              "inverse-primary": "#c9c6c4",
+              "secondary": "#715b3e",
+              "inverse-on-surface": "#f1f1ef",
+              "outline-variant": "#d1c4b9",
+              "on-primary-container": "#050505",
+              "on-tertiary-container": "#fffbff",
+              "error": "#ba1a1a",
+              "surface-container-high": "#e9e8e6",
+              "on-surface": "#1a1c1b",
+              "surface": "#faf9f7",
+              "primary-container": "#787775",
+              "on-primary-fixed": "#1c1c1a",
+              "on-background": "#1a1c1b",
+              "surface-container-highest": "#e3e2e0",
+              "on-tertiary-fixed-variant": "#574422",
+              "primary-fixed-dim": "#c9c6c4",
+              "on-primary": "#ffffff",
+              "on-tertiary-fixed": "#271900",
+              "on-secondary-fixed": "#281903",
+              "tertiary": "#6d5935",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-container": "#755f42",
+              "on-secondary": "#ffffff",
+              "error-container": "#ffdad6",
+              "tertiary-container": "#88714b",
+              "tertiary-fixed": "#fcdfb1",
+              "primary-fixed": "#e5e2e0",
+              "primary": "#5f5e5d",
+              "outline": "#7f756b",
+              "tertiary-fixed-dim": "#dec397",
+              "secondary-fixed-dim": "#dfc29f",
+              "secondary-fixed": "#fcdeba",
+              "on-error-container": "#93000a",
+              "surface-variant": "#e3e2e0",
+              "surface-tint": "#5f5e5d",
+              "on-surface-variant": "#4d453c",
+              "surface-container-low": "#f4f3f1",
+              "secondary-container": "#f9dbb7",
+              "on-primary-fixed-variant": "#474745",
+              "background": "#faf9f7"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .tonal-shift-bottom { box-shadow: 0 10px 30px -15px rgba(0,0,0,0.05); }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Public Sans', sans-serif; }
+        h1, h2, h3 { font-family: 'Noto Serif', serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl flex justify-between items-center px-8 py-6 w-full max-w-none transition-transform duration-300">
+<div class="text-xl font-bold tracking-tighter text-stone-900 dark:text-stone-50">Plaza Centre-Ville</div>
+<div class="hidden md:flex items-center gap-12">
+<a class="text-stone-900 dark:text-stone-50 border-b border-stone-900 dark:border-stone-50 pb-1 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] transition-colors duration-300" href="#">Our Spaces</a>
+<a class="text-stone-500 dark:text-stone-400 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] hover:text-stone-900 dark:hover:text-stone-50 transition-colors duration-300" href="#">Experience</a>
+<a class="text-stone-500 dark:text-stone-400 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] hover:text-stone-900 dark:hover:text-stone-50 transition-colors duration-300" href="#">Inquire</a>
+</div>
+<button class="bg-on-primary-fixed text-surface px-11 py-4 font-label text-[10px] uppercase tracking-[0.2em] scale-100 active:scale-95 transition-transform">
+            Book a Tour
+        </button>
+</nav>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative h-[921px] w-full overflow-hidden bg-surface-container">
+<div class="absolute inset-0 grayscale-[20%] brightness-[0.85]">
+<img alt="Grand Ballroom Architecture" class="w-full h-full object-cover" data-alt="Minimalist architectural shot of high ballroom ceilings" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn43_PRmevbXxkU1NNeXY_ociFAbUI63YIOlrLn1DKKH72OYAVHsqMneVZgcRfO3WETOx9-WK-raNJsawmAGbOh-EP9jXtQOEOstW1NVl5EhlpxXL5cuTtb2bdRjMR-mVoVqV7RzTK6xIpnnb8jtUO_hc2cCgNbiyOmBpyW67dmi_oKS2DxEFspewmDDeNwJNEXRiLyxsYDePKiWZznrc3VosaZ67CH8OAnDN2fKAMfJt_d41CsS2j1_onZ8rk7ADf7uDN1zuyPXfd"/>
+</div>
+<div class="relative z-10 h-full flex flex-col justify-end px-12 pb-24 max-w-7xl mx-auto">
+<div class="max-w-3xl bg-surface p-12 lg:p-16">
+<span class="font-label text-xs uppercase tracking-[0.3em] text-secondary mb-6 block">The Crown Jewel</span>
+<h1 class="text-6xl md:text-8xl font-headline italic tracking-tighter text-on-surface leading-[0.9] mb-8">
+                        The Grand <br/><em>Ballroom</em>
+</h1>
+<div class="flex items-center gap-8 border-t border-outline-variant/20 pt-8">
+<div>
+<span class="block font-label text-[10px] uppercase tracking-widest text-outline mb-1">Height</span>
+<span class="font-headline text-2xl">18ft Ceilings</span>
+</div>
+<div class="h-10 w-[1px] bg-outline-variant/30"></div>
+<div>
+<span class="block font-label text-[10px] uppercase tracking-widest text-outline mb-1">Scale</span>
+<span class="font-headline text-2xl">10,000 sq ft</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- "One Space, Two States" Section -->
+<section class="py-32 px-8 max-w-7xl mx-auto">
+<div class="mb-20 text-center">
+<h2 class="text-4xl md:text-5xl font-headline tracking-tight mb-4">One Space, <em class="text-secondary">Two States</em></h2>
+<p class="font-body text-outline max-w-xl mx-auto uppercase text-[10px] tracking-[0.2em]">The art of architectural transformation</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-outline-variant/20">
+<!-- Social State -->
+<div class="bg-surface p-12 md:p-20 group">
+<div class="aspect-[4/5] overflow-hidden mb-10 bg-surface-container">
+<img alt="Social Gala Setup" class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 scale-105 group-hover:scale-100" data-alt="Elegant social gala dinner setup with flowers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQAkXJ5UZdFCo82ByiMFiKJJVRFIXsTTwfM8EiPWVEpeq2jTJGo1231F7w5AsjVU_939uW9Wb8Tj3osdGAjQBvWtNkz6BEBwAyDhh3tHqzh32vzha9a3_QowiwGtrIWGqI0cG2KbGQF0f9yBsG2EQ4bNhaQnPRckWtiPiWfTdYpuhM_1mDI_KjBJL4uDAYQOCyjYwSA8fLQXmX6CQSeRg4ZP_fqJlENMiOBuQCQHvcRk2zjT-qqzfeQSm4xgfBceuXoX-esPWMB4Jt"/>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">celebration</span>
+<h3 class="text-3xl font-headline italic">Social Elegance</h3>
+</div>
+<p class="font-body text-on-surface-variant leading-relaxed text-lg">
+                            Curated for grandeur. Soft amber lighting, crystal accents, and an expansive dance floor that becomes the heart of the celebration.
+                        </p>
+<ul class="space-y-3 pt-4">
+<li class="font-label text-[10px] uppercase tracking-widest flex items-center gap-3">
+<span class="w-1.5 h-1.5 bg-secondary"></span> 700 Guest Capacity
+                            </li>
+<li class="font-label text-[10px] uppercase tracking-widest flex items-center gap-3">
+<span class="w-1.5 h-1.5 bg-secondary"></span> Integrated Dance Floor
+                            </li>
+<li class="font-label text-[10px] uppercase tracking-widest flex items-center gap-3">
+<span class="w-1.5 h-1.5 bg-secondary"></span> Ambient Mood Lighting
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Corporate State -->
+<div class="bg-surface p-12 md:p-20 group border-l border-outline-variant/10">
+<div class="aspect-[4/5] overflow-hidden mb-10 bg-surface-container">
+<img alt="Corporate Conference Setup" class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 scale-105 group-hover:scale-100" data-alt="Professional corporate theater conference setup with screens" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMBwhmF9dGys0xVXU_oCftJaoNImS2qJvwMLxM5G5Ea6xVs7zkGbuej3qc7YbX8vje7DI_tfNwfjo9SAqtuCUg8730CnmFFHyZsVjfobNLPipsvDygb3CKwAPpj0AZ7soZX-2KyWVJbBenMxmbnxLwZ3AN9mQmLPM8qthbsNIWylbDirID8v1vbu1Ak1euSHyfGqtdlQ4vSm92MZROEh9W0o1gx4GOu36tkJ-_R25iBR-gvqUvvzMq9d7VfKfYVkUPTECEZ3Z2NrBp"/>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">corporate_fare</span>
+<h3 class="text-3xl font-headline italic">Corporate Authority</h3>
+</div>
+<p class="font-body text-on-surface-variant leading-relaxed text-lg">
+                            Precision meets professionalism. Theater-style seating with advanced sightlines and integrated 4K LED displays for impactful narratives.
+                        </p>
+<ul class="space-y-3 pt-4">
+<li class="font-label text-[10px] uppercase tracking-widest flex items-center gap-3">
+<span class="w-1.5 h-1.5 bg-on-surface"></span> 900+ Guest Capacity
+                            </li>
+<li class="font-label text-[10px] uppercase tracking-widest flex items-center gap-3">
+<span class="w-1.5 h-1.5 bg-on-surface"></span> 4K Dual LED Screens
+                            </li>
+<li class="font-label text-[10px] uppercase tracking-widest flex items-center gap-3">
+<span class="w-1.5 h-1.5 bg-on-surface"></span> High-Speed Fiber Mesh
+                            </li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Blueprint (Bento Grid) -->
+<section class="bg-surface-container-low py-32 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<span class="font-label text-[10px] uppercase tracking-[0.3em] text-secondary mb-4 block">Technical Manifesto</span>
+<h2 class="text-5xl font-headline italic tracking-tighter">The Blueprint</h2>
+</div>
+<div class="md:w-1/3">
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                            Every inch of the Grand Ballroom is engineered for seamless execution, blending 20th-century heritage with 21st-century infrastructure.
+                        </p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-8 h-auto md:h-[600px]">
+<!-- Large Feature: Ceiling -->
+<div class="md:col-span-2 md:row-span-2 bg-surface p-12 flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl mb-6">height</span>
+<h3 class="text-4xl font-headline mb-4">Unrivaled <br/><em>Height</em></h3>
+<p class="font-body text-on-surface-variant">The 18-foot ceiling provides an architectural volume that few downtown venues can match, allowing for massive set pieces and superior acoustics.</p>
+</div>
+<div class="mt-12 text-6xl font-headline text-outline-variant/30 italic">18 FT</div>
+</div>
+<!-- Tech Spec: Screens -->
+<div class="md:col-span-2 bg-surface-container-highest p-8 flex items-center gap-8">
+<div class="flex-1">
+<span class="font-label text-[10px] uppercase tracking-widest text-secondary block mb-2">Visuals</span>
+<h4 class="text-2xl font-headline italic mb-2">4K LED Grid</h4>
+<p class="font-body text-xs text-on-surface-variant">Dual 24ft LED screens flanking the main stage for crystal clear presentation delivery.</p>
+</div>
+<div class="w-24 h-24 bg-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-outline-variant">monitor</span>
+</div>
+</div>
+<!-- Tech Spec: Connectivity -->
+<div class="bg-secondary text-surface p-8">
+<span class="material-symbols-outlined mb-4">wifi_tethering</span>
+<h4 class="text-xl font-headline italic mb-2">Fiber Mesh</h4>
+<p class="font-body text-[10px] uppercase tracking-wider opacity-80">Dedicated 1Gbps Uplink</p>
+</div>
+<!-- Tech Spec: Area -->
+<div class="bg-on-primary-fixed text-surface p-8">
+<span class="material-symbols-outlined mb-4">square_foot</span>
+<h4 class="text-xl font-headline italic mb-2">Scale</h4>
+<p class="font-body text-[10px] uppercase tracking-wider opacity-80">10,000 Total SQ FT</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Capacity Chart Section -->
+<section class="py-32 px-8 max-w-5xl mx-auto">
+<div class="text-center mb-20">
+<h2 class="text-4xl font-headline italic mb-4">Spatial Intelligence</h2>
+<p class="font-body text-outline uppercase text-[10px] tracking-[0.2em]">Capacity Variations by Configuration</p>
+</div>
+<div class="space-y-12">
+<!-- Row 1 -->
+<div class="flex flex-col md:flex-row items-center justify-between border-b border-outline-variant/20 pb-12 group">
+<div class="flex items-center gap-8 mb-6 md:mb-0">
+<div class="w-16 h-16 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">theater_comedy</span>
+</div>
+<div>
+<h4 class="text-2xl font-headline">Theater Style</h4>
+<p class="font-label text-[10px] uppercase tracking-widest text-outline">Conferences &amp; Keynotes</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-5xl font-headline italic group-hover:text-secondary transition-colors duration-300">900+</span>
+<span class="block font-label text-[10px] uppercase tracking-widest text-outline">Guests Max</span>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="flex flex-col md:flex-row items-center justify-between border-b border-outline-variant/20 pb-12 group">
+<div class="flex items-center gap-8 mb-6 md:mb-0">
+<div class="w-16 h-16 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">restaurant</span>
+</div>
+<div>
+<h4 class="text-2xl font-headline">Banquet Dinner</h4>
+<p class="font-label text-[10px] uppercase tracking-widest text-outline">Galas &amp; Social Events</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-5xl font-headline italic group-hover:text-secondary transition-colors duration-300">750</span>
+<span class="block font-label text-[10px] uppercase tracking-widest text-outline">Guests seated</span>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="flex flex-col md:flex-row items-center justify-between border-b border-outline-variant/20 pb-12 group">
+<div class="flex items-center gap-8 mb-6 md:mb-0">
+<div class="w-16 h-16 bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">nightlife</span>
+</div>
+<div>
+<h4 class="text-2xl font-headline">Social w/ Dance Floor</h4>
+<p class="font-label text-[10px] uppercase tracking-widest text-outline">Weddings &amp; Parties</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-5xl font-headline italic group-hover:text-secondary transition-colors duration-300">700</span>
+<span class="block font-label text-[10px] uppercase tracking-widest text-outline">Guests seated</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA: The Inquire Block -->
+<section class="bg-on-primary-fixed py-32 px-8 overflow-hidden relative">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-20">
+<div class="flex-1 relative z-10">
+<h2 class="text-surface text-5xl md:text-7xl font-headline italic mb-8">Architect your <em>moment</em>.</h2>
+<p class="text-surface/60 font-body text-lg max-w-lg mb-12">
+                        Whether it’s the next corporate breakthrough or a milestone celebration, let the Grand Ballroom be your canvas.
+                    </p>
+<button class="bg-secondary text-surface px-16 py-6 font-label text-[12px] uppercase tracking-[0.3em] hover:bg-secondary-fixed transition-colors">
+                        Inquire Now
+                    </button>
+</div>
+<div class="flex-1 hidden md:block">
+<img alt="Elegant Reception Details" class="w-full grayscale opacity-40 brightness-150" data-alt="Abstract architectural lines and elegant reception glassware" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjI_1car1KhELqhuXP9oL2VkvT_kfBlk7VHe_T29HudIggkqHlEKa0nx3CAmsXBZxWcmxWwHmgcGY7s01IEIt5BxizuT_QnEfQQgBuv4YcUv36qpd8ZhG2q7hXOh-V6yAJqONTkzxjhbpFliRB2Zk32rXa-TlRT0W1nrjRIJDT2Ur330HrbN62z0NWbAwzuPDQ5O3athuwPs_ukScJwP5irkAo8TfB_mY2JU7r4ZR1pxi9RMk5w1KAP1Bu64RANsj95kBMyw9BFB7E"/>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-950 grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-20 w-full">
+<div>
+<div class="text-lg font-black text-stone-900 dark:text-stone-50 mb-6">Plaza Centre-Ville</div>
+<p class="text-stone-500 dark:text-stone-400 font-['Public_Sans'] text-xs tracking-widest uppercase">© 2024 Plaza Centre-Ville. A PMG Group Signature Venue.</p>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-stone-900 dark:text-stone-50 font-['Public_Sans'] text-xs tracking-[0.2em] uppercase mb-2">Navigation</h5>
+<a class="text-stone-500 dark:text-stone-400 font-['Public_Sans'] text-xs tracking-widest uppercase hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">The Collection</a>
+<a class="text-stone-500 dark:text-stone-400 font-['Public_Sans'] text-xs tracking-widest uppercase hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Corporate Events</a>
+<a class="text-stone-500 dark:text-stone-400 font-['Public_Sans'] text-xs tracking-widest uppercase hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Weddings</a>
+</div>
+<div class="flex flex-col gap-4">
+<h5 class="text-stone-900 dark:text-stone-50 font-['Public_Sans'] text-xs tracking-[0.2em] uppercase mb-2">Legal &amp; Social</h5>
+<a class="text-stone-500 dark:text-stone-400 font-['Public_Sans'] text-xs tracking-widest uppercase hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Sustainability</a>
+<a class="text-stone-500 dark:text-stone-400 font-['Public_Sans'] text-xs tracking-widest uppercase hover:underline decoration-stone-400 underline-offset-8 transition-opacity" href="#">Contact</a>
+<div class="mt-4 flex gap-6">
+<span class="material-symbols-outlined text-stone-500 text-lg">public</span>
+<span class="material-symbols-outlined text-stone-500 text-lg">share</span>
+</div>
+</div>
+</footer>
+</body></html>

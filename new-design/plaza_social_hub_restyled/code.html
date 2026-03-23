@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&amp;family=Public+Sans:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#dadad8",
+                        "on-secondary-fixed-variant": "#574329",
+                        "on-error": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#faf9f7",
+                        "inverse-surface": "#2f3130",
+                        "surface-container": "#efeeec",
+                        "inverse-primary": "#c9c6c4",
+                        "secondary": "#715b3e",
+                        "inverse-on-surface": "#f1f1ef",
+                        "outline-variant": "#d1c4b9",
+                        "on-primary-container": "#050505",
+                        "on-tertiary-container": "#fffbff",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e9e8e6",
+                        "on-surface": "#1a1c1b",
+                        "surface": "#faf9f7",
+                        "primary-container": "#787775",
+                        "on-primary-fixed": "#1c1c1a",
+                        "on-background": "#1a1c1b",
+                        "surface-container-highest": "#e3e2e0",
+                        "on-tertiary-fixed-variant": "#574422",
+                        "primary-fixed-dim": "#c9c6c4",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed": "#271900",
+                        "on-secondary-fixed": "#281903",
+                        "tertiary": "#6d5935",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#755f42",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#88714b",
+                        "tertiary-fixed": "#fcdfb1",
+                        "primary-fixed": "#e5e2e0",
+                        "primary": "#5f5e5d",
+                        "outline": "#7f756b",
+                        "tertiary-fixed-dim": "#dec397",
+                        "secondary-fixed-dim": "#dfc29f",
+                        "secondary-fixed": "#fcdeba",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e3e2e0",
+                        "surface-tint": "#5f5e5d",
+                        "on-surface-variant": "#4d453c",
+                        "surface-container-low": "#f4f3f1",
+                        "secondary-container": "#f9dbb7",
+                        "on-primary-fixed-variant": "#474745",
+                        "background": "#faf9f7"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift-bottom {
+            background: linear-gradient(to bottom, rgba(250, 249, 247, 0.8) 0%, rgba(250, 249, 247, 0) 100%);
+        }
+        .text-vertical {
+            writing-mode: vertical-rl;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl flex justify-between items-center px-8 py-6 w-full max-w-none">
+<div class="text-xl font-bold tracking-tighter text-stone-900 dark:text-stone-50 font-headline">
+            Plaza Centre-Ville
+        </div>
+<div class="hidden md:flex items-center gap-12">
+<a class="text-stone-500 dark:text-stone-400 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] hover:text-stone-900 dark:hover:text-stone-50 transition-colors duration-300 scale-100 active:scale-95 transition-transform" href="#">Our Spaces</a>
+<a class="text-stone-900 dark:text-stone-50 border-b border-stone-900 dark:border-stone-50 pb-1 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] scale-100 active:scale-95 transition-transform" href="#">Experience</a>
+<a class="text-stone-500 dark:text-stone-400 font-medium font-['Public_Sans'] uppercase text-[10px] tracking-[0.2em] hover:text-stone-900 dark:hover:text-stone-50 transition-colors duration-300 scale-100 active:scale-95 transition-transform" href="#">Inquire</a>
+</div>
+<button class="bg-on-primary-fixed text-surface px-11 py-4 font-label text-[10px] uppercase tracking-widest scale-100 active:scale-95 transition-transform">
+            Book a Tour
+        </button>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-on-background/20 z-10"></div>
+<img alt="" class="absolute inset-0 w-full h-full object-cover" data-alt="Grand luxury wedding ballroom setup with crystal chandeliers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCX1KJUZONs0v_8XtCh0W7t94c1m25tE5mjkpxxmHaL25NyQ6TXmkLFBC5gynFmYZBsa__RNfGWnR0X2_dU46OE_nu8E-sS4iQWKmxHZTAQkcxxNvgE9U8HSE4B7EmolHxGY5ebOD2HIcyKKjN4OWlyFyybntpbX14A6kPDgRSLQveGTdzWOKQI-5hXJ8EgSCYHZipbi_9j_gQIgG4-sLTQa5rsCG4gStq713FUyje5CRSeHuO7vJP6TwGJwkE-LagNacZpIoatgjnA"/>
+<div class="relative z-20 text-center max-w-4xl px-6">
+<span class="font-label text-surface text-[10px] uppercase tracking-[0.4em] mb-8 block">The Social Collection</span>
+<h1 class="font-headline italic text-5xl md:text-8xl text-surface leading-tight tracking-tight">
+                    A Stage for <br/>
+<span class="not-italic text-secondary-fixed">Celebration.</span>
+</h1>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-4">
+<span class="font-label text-surface text-[9px] uppercase tracking-widest text-vertical h-12">Discover</span>
+</div>
+</section>
+<!-- Editorial Gallery: Atmospheric Highlights -->
+<section class="py-32 px-8 md:px-20 bg-surface">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-20 items-end">
+<div class="md:col-span-7">
+<div class="relative mb-12">
+<img alt="" class="w-full aspect-[4/5] object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="Exquisite table setting with gold cutlery and floral centerpieces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXz3BEuOoW8dYq2AxQCsOMKvTGDQN6NymUjRzgsQedOenYroDm1iOWIbj9I2Rs0JbzmL0pWcmaafYLgAu5BfVpY15F-BhIauQPNsqFhZQ6PXS_SUs6ZmrcHpnMw0vyLH2gdAJNVooSBPwwVObJUA9i5YBLeCdLtElbm8d2maz1x9gjSoIKoO3PVYO9EaYO4y27IqOHQc1Ubm3bpUklEJIjcZ7alwfsmiZY7p1VY0HCCpH_gVt2lQedrJ8I89gjl8C2qFs07_4-TJzY"/>
+<!-- Atmo-Block -->
+<div class="absolute -bottom-10 -right-10 bg-surface p-12 max-w-sm hidden md:block">
+<h3 class="font-headline text-3xl italic mb-4">The Art of the Table</h3>
+<p class="font-body text-sm leading-relaxed text-on-surface-variant">
+                                Every element is curated to reflect our <span class="italic">Modern Heritage</span> aesthetic—where timeless gold accents meet the sharp precision of contemporary luxury.
+                            </p>
+</div>
+</div>
+</div>
+<div class="md:col-span-5">
+<div class="mb-20">
+<h2 class="font-headline text-5xl md:text-6xl mb-8 leading-none">Curated <br/>Atmospheres.</h2>
+<p class="font-body text-lg text-on-surface-variant mb-12 max-w-md">
+                            From intimate gala dinners to sweeping wedding receptions, we provide a canvas that respects the weight of tradition while embracing the lightness of modern design.
+                        </p>
+</div>
+<img alt="" class="w-full aspect-square object-cover" data-alt="Details of an architectural venue with high ceilings and brass fixtures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVtzGrl6zaXKdPPKk6_bDYs9BDWhuUK4Ozk9Tu8waYpnO_Oh8agIDXIHXSFgydLElEBOo1zcInLKyH3whX5-0XrRxPxNgAnVvr4xF9EXqTtyszOBheotmqEsXtqyHJKd13si2eYV9D_EcknE22uH1LFx7AY916IaGKjud7xQcycdips-E6rFk0wG7SoU7yql2efn3qmobIMU079muWR8CRQbc8rsQXvhqX57MdExV7JZqMhIe9tAh9OYt94YPZBG6LcbJJkXxcJQB3"/>
+</div>
+</div>
+<div class="mt-40 grid grid-cols-1 md:grid-cols-3 gap-12">
+<div class="space-y-6">
+<img alt="" class="w-full h-[600px] object-cover" data-alt="Elegant floral arrangement in a glass vase" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3e6YJkeFocqCE_Hpb0Jnk4agMCnYKMykl7jWfAiGHQC-aha3AD3UUpbZHx0PEb07K40BukxoJT6Z5Kx_QICCuFgLNaPK5ilMLKbA-dC5pmw6Q2fFGQQf5bUh3vFPZNKbo85SC4-JCU1RZrB-YF4uS92kBPtrTIpOQtFMEEfuqaueoqJNf-NZwYEmXBnEG5oDNVR-nkLG5Dq_D3cLcaviEUi7WO8g14ovrj_q9bKC3x5A4QZf3FoY2GR1ca4FdFWwPk7B2smPOZZ6t"/>
+<span class="font-label text-[10px] uppercase tracking-widest text-secondary block">Floral Architecture</span>
+</div>
+<div class="space-y-6 pt-24">
+<img alt="" class="w-full h-[600px] object-cover" data-alt="Close up of a luxury cocktail being served" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGU7BdoUn9q2KeE3VpMpAuNleSiCX4iUvHzfh4pdIsKs4bYJgf1WoA3j63D0tjEujamAGc3jemnibsAZ9OB3Rr5S45On62DeSGslamM9uoJFQ4mvDsvzA222vB6qDS6DXNg1w4WnKePF-_hPrj6EuvsOzUEVAKyeeazmf9OLQjLPYbJOSvuPbgiU6gikhvknIvzf4L5OpEPPv7rXXsJE-xpQrWPb2in08XI2zXmxR5rl3_Lyg-G1LWpSluKHqeFqy8pQO9RY8-zeA8"/>
+<span class="font-label text-[10px] uppercase tracking-widest text-secondary block">Refined Gastronomy</span>
+</div>
+<div class="space-y-6">
+<img alt="" class="w-full h-[600px] object-cover" data-alt="Dramatic lighting in a grand wedding hall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHmH8UXbGebqaPea2pyuYBPOEL3kTtXY436moIysUjQUsU4fpTMeMmvTQ3qFkzci8kNtTGI2hp_O8jCZEPtx8wfpJPVnVpBJl1rS612-hPvg5t3ipjCm0b8OW5_XHRQNdVSR171LCXjWs-Erht8AGDcENK7v8xYI5ipMFKbRwfdfMjGNDzeRATGvvUjyXrcAhndwFcUI_CynraOQN-iI6I_D0DaEuzbrwonl3gBjUAoLcdpqeo2xzr2Y_QKDFVZgu8slRb0jOZuLtL"/>
+<span class="font-label text-[10px] uppercase tracking-widest text-secondary block">Atmospheric Light</span>
+</div>
+</div>
+</section>
+<!-- Capacity & Specs -->
+<section class="py-32 bg-surface-container-low px-8 md:px-20 overflow-hidden">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-20">
+<div class="md:w-1/3">
+<h2 class="font-headline text-4xl mb-6">Technical <span class="italic">Precision</span></h2>
+<p class="font-body text-sm text-on-surface-variant leading-relaxed">
+                        A venue built for grandeur. Our architectural layout ensures seamless flow from the first toast to the final dance, providing a dedicated space for every moment of your celebration.
+                    </p>
+</div>
+<div class="md:w-2/3">
+<div class="grid grid-cols-1 gap-0 border-t border-outline-variant/30">
+<div class="group flex justify-between items-center py-10 border-b border-outline-variant/30 hover:bg-surface transition-colors px-4">
+<span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Social Capacity</span>
+<span class="font-headline text-3xl">700 Guests</span>
+</div>
+<div class="group flex justify-between items-center py-10 border-b border-outline-variant/30 hover:bg-surface transition-colors px-4">
+<span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Dance Floor</span>
+<span class="font-headline text-3xl">Expansive Central Stage</span>
+</div>
+<div class="group flex justify-between items-center py-10 border-b border-outline-variant/30 hover:bg-surface transition-colors px-4">
+<span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Ceiling Height</span>
+<span class="font-headline text-3xl">22 Ft Clearance</span>
+</div>
+<div class="group flex justify-between items-center py-10 border-b border-outline-variant/30 hover:bg-surface transition-colors px-4">
+<span class="font-label text-xs uppercase tracking-[0.2em] text-on-surface-variant">Ceremony Suite</span>
+<span class="font-headline text-3xl">Private Bridal Lounge</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="relative py-48 bg-on-surface text-surface text-center px-8">
+<div class="max-w-3xl mx-auto">
+<h2 class="font-headline text-5xl md:text-7xl italic mb-12">The Night is <span class="not-italic">Yours.</span></h2>
+<p class="font-body text-lg text-surface/60 mb-16 max-w-xl mx-auto">
+                    Begin the journey of curating your most significant milestone at Montreal's premier signature venue.
+                </p>
+<button class="bg-surface text-on-surface px-16 py-6 font-label text-xs uppercase tracking-[0.3em] scale-100 hover:scale-105 active:scale-95 transition-all">
+                    Plan Your Celebration
+                </button>
+</div>
+<!-- Background Detail -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-px h-24 bg-secondary"></div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-stone-100 dark:bg-stone-950 grid grid-cols-1 md:grid-cols-3 gap-12 px-12 py-20 w-full">
+<div class="space-y-8">
+<div class="text-lg font-black text-stone-900 dark:text-stone-50 font-headline">
+                Plaza Centre-Ville
+            </div>
+<p class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 max-w-xs leading-loose">
+                A PMG Group Signature Venue. <br/>
+                Redefining elegance in the heart of the city.
+            </p>
+</div>
+<div class="grid grid-cols-2 gap-8">
+<div class="space-y-4 flex flex-col">
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity opacity-100 hover:opacity-80" href="#">The Collection</a>
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity opacity-100 hover:opacity-80" href="#">Corporate Events</a>
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-900 dark:text-white font-bold hover:underline decoration-stone-400 underline-offset-8 transition-opacity opacity-100 hover:opacity-80" href="#">Weddings</a>
+</div>
+<div class="space-y-4 flex flex-col">
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity opacity-100 hover:opacity-80" href="#">Press</a>
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity opacity-100 hover:opacity-80" href="#">Sustainability</a>
+<a class="font-['Public_Sans'] text-xs tracking-widest uppercase text-stone-500 dark:text-stone-400 hover:underline decoration-stone-400 underline-offset-8 transition-opacity opacity-100 hover:opacity-80" href="#">Contact</a>
+</div>
+</div>
+<div class="md:text-right space-y-8">
+<div class="flex md:justify-end gap-6">
+<span class="material-symbols-outlined text-stone-500 hover:text-stone-900 transition-colors cursor-pointer">public</span>
+<span class="material-symbols-outlined text-stone-500 hover:text-stone-900 transition-colors cursor-pointer">camera</span>
+</div>
+<p class="font-['Public_Sans'] text-[10px] tracking-widest uppercase text-stone-400">
+                © 2024 Plaza Centre-Ville. A PMG Group Signature Venue.
+            </p>
+</div>
+</footer>
+</body></html>
